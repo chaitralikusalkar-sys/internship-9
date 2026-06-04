@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Student Management System</title>
+        <style>
+            body{
+                font-family: Arial, sans-serif;
+                background-color: #f0f8ff;
+                padding:30px;
+            }
+            h2{
+                text-align: center;
+                color: #333;
+            }
+            .box{
+                width: 500px;
+                margin: auto;
+                background: white;
+                padding:20px;
+                border-radius:10px;
+                box-shadow: 0px 0px 10px gray;
+            }
+            input{
+                width:70%;
+                padding:8px;
+            }
+            button{
+              padding: 8px 12px;  
+              cursor: pointer;
+              border: none;
+              border-radius: 5px;
+            }
+            #addBtn{
+                background-color: green;
+                color:white;
+            }
+            .deleteBtn{
+                 background-color:red;
+                color:white;
+            }
+            table{
+                width:100%;
+                margin-top: 20px;
+                border-collapse: collapse;
+            }
+            table,th,td{
+                border:1px solid black;
+            }
+            th{
+                background-color: lightblue;
+            }
+            th,td{
+                padding: 10px;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="box">
+            <h2>Student Management System</h2>
+            <input type="text" id="studentName" placeholder="Enter Student Name">
+            <button id="addBtn">Register</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sr.No.</th>
+                        <th>Student Name</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="StudentTableBody">                    
+                </tbody>
+            </table>
+        </div>
+        <script>
+            let studentList = [];
+            let idCounter = 1;
+
+            document.getElementById("addBtn").addEventListener("click", function() {
+                let name = document.getElementById("studentName").value.trim();
+                if (name === "") {
+                    alert("Please enter student name");
+                    return;
+                }
+
+                let studentObj = {
+                    id: idCounter++,
+                    name: name
+                };
+
+                studentList.push(studentObj);
+                displayStudents();
+                document.getElementById("studentName").value = "";
+            });
+
+            function displayStudents() {
+                let tableBody = document.getElementById("StudentTableBody");
+                tableBody.innerHTML = "";
+
+                studentList.forEach(function(student, index) {
+                    let row = `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td>${student.name}</td>
+                            <td>
+                                <button class="deleteBtn" onclick="removeStudent(${student.id})">
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                    tableBody.innerHTML += row;
+                });
+            }
+
+            function removeStudent(id) {
+                studentList = studentList.filter(function(student) {
+                    return student.id !== id;
+                });
+                displayStudents();
+            }
+        </script>
+    </body>
+</html>
